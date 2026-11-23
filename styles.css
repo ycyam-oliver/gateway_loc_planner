@@ -1057,14 +1057,31 @@ select {
 }
 
 @media (min-width: 1121px) {
-  .plan-card {
-    position: sticky;
-    top: 64px;
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .workspace {
+    height: calc(100vh - 50px);
+    height: calc(100dvh - 50px);
+    overflow: hidden;
   }
 
   .plan-frame {
     width: min(100%, max(620px, calc(135vh - 250px)));
+    width: min(100%, max(620px, calc(135dvh - 250px)));
     margin-inline: auto;
+  }
+
+  .control-panel {
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    scrollbar-color: #b6c7c1 transparent;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
   }
 }
 
