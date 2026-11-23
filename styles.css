@@ -67,11 +67,15 @@ select:focus-visible,
 }
 
 .app-header h1 {
+  width: min(100%, 1680px);
+  margin-inline: auto;
   font-size: 1.08rem;
   letter-spacing: -0.015em;
 }
 
 .workspace {
+  width: min(100%, 1680px);
+  margin-inline: auto;
   padding: 14px clamp(12px, 1.7vw, 24px) 16px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(330px, 390px);
@@ -578,10 +582,6 @@ select:focus-visible,
 .control-panel {
   border-radius: 13px;
   overflow: hidden;
-  max-height: calc(100vh - 80px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #b6c7c1 transparent;
 }
 
 .panel-section {
@@ -938,9 +938,8 @@ select {
 }
 
 .gateway-list {
-  max-height: 230px;
-  overflow-y: auto;
-  scrollbar-width: thin;
+  max-height: none;
+  overflow: visible;
 }
 
 .gateway-item {
@@ -1057,13 +1056,21 @@ select {
   line-height: 1.35;
 }
 
+@media (min-width: 1121px) {
+  .plan-card {
+    position: sticky;
+    top: 64px;
+  }
+
+  .plan-frame {
+    width: min(100%, max(620px, calc(135vh - 250px)));
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 1120px) {
   .workspace {
     grid-template-columns: 1fr;
-  }
-
-  .control-panel {
-    max-height: none;
   }
 }
 
