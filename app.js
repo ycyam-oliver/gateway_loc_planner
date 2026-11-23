@@ -638,20 +638,20 @@ function updateRecommendation(count) {
     } else if (capacity && !score.capacityOutageHardMet) {
       elements.recommendationText.textContent = `The normal-load target is met, but this count cannot keep every room at or below 150 sows after one gateway outage.`;
     } else if (capacity) {
-      elements.recommendationText.textContent = `Capacity targets are met, but the best modeled reception and outage plateau starts at ${best}.`;
+      elements.recommendationText.textContent = `Capacity targets are met, but the best modeled performance–gateway balance starts at ${best}.`;
     } else {
       elements.recommendationText.textContent = `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} below the best balance.`;
     }
   } else if (count === best) {
     card.classList.add("optimal");
     elements.recommendationText.textContent = capacity
-      ? `${best} is the fewest count meeting the ≈100-sow target, 150-sow outage limit and best modeled performance plateau.`
-      : `${best} is the fewest count at the best modeled performance plateau.`;
+      ? `${best} is the fewest count meeting the capacity limits and the best modeled performance–gateway balance.`
+      : `${best} is the fewest count at the best modeled performance–gateway balance.`;
   } else {
     const difference = count - best; card.classList.add("over");
     elements.recommendationText.textContent = capacity
-      ? `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} above the best balance; capacity and primary modeled metrics already meet their targets.`
-      : `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} above the best balance; the primary modeled metrics are already at their plateau.`;
+      ? `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} above the best balance; the extra gateways do not improve the overall modeled balance.`
+      : `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} above the best balance; the extra gateways do not improve the overall modeled balance.`;
   }
 }
 
