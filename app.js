@@ -14,13 +14,13 @@ const ROOM_COLOURS = {
 };
 
 const LAAGVEEN_REGIONS = [
-  { id: "gestation-a", name: "Upper gestation A", semantic: "Gestation", sowCount: 144, x0: 278, x1: 427, y0: 13, y1: 241, widthM: 20.1, heightM: 40.0, clutter: 1 },
-  { id: "gestation-b", name: "Upper gestation B", semantic: "Gestation", sowCount: 72, x0: 349, x1: 425, y0: 254, y1: 483, widthM: 11.2, heightM: 40.0, clutter: 1 },
-  { id: "gestation-c", name: "Lower gestation A", semantic: "Gestation", sowCount: 240, x0: 147, x1: 335, y0: 530, y1: 781, widthM: 22.6, heightM: 33.5, clutter: 1 },
-  { id: "gestation-d", name: "Lower gestation B", semantic: "Gestation", sowCount: 60, x0: 190, x1: 335, y0: 781, y1: 835, widthM: 17.4, heightM: 6.9, clutter: 1 },
-  { id: "insemination", name: "Insemination", semantic: "Insemination", sowCount: 60, x0: 347, x1: 445, y0: 530, y1: 781, widthM: 11.6, heightM: 33.5, clutter: 2 },
-  { id: "farrowing", name: "Farrowing", semantic: "Farrowing", sowCount: 178, x0: 623, x1: 858, y0: 530, y1: 781, widthM: 28.2, heightM: 33.5, clutter: 4 },
-  { id: "gilts", name: "Gilts", semantic: "Gilts", sowCount: 300, x0: 984, x1: 1120, y0: 530, y1: 781, widthM: 16.3, heightM: 33.5, clutter: 2 },
+  { id: "gestation-a", name: "Upper gestation A", semantic: "Gestation", sowCount: 144, x0: 278, x1: 427, y0: 13, y1: 241, widthM: 20.1, heightM: 40.0, globalX0M: 0.0, globalY0M: -87.8667, clutter: 1 },
+  { id: "gestation-b", name: "Upper gestation B", semantic: "Gestation", sowCount: 72, x0: 349, x1: 425, y0: 254, y1: 483, widthM: 11.2, heightM: 40.0, globalX0M: 0.0, globalY0M: -46.2667, clutter: 1 },
+  { id: "gestation-c", name: "Gestation C", semantic: "Gestation", sowCount: 240, x0: 147, x1: 335, y0: 530, y1: 781, widthM: 22.6, heightM: 33.5, globalX0M: 0.0, globalY0M: 0.0, clutter: 1 },
+  { id: "gestation-d", name: "Gestation C2 (south partition)", semantic: "Gestation", sowCount: 60, x0: 190, x1: 335, y0: 781, y1: 835, widthM: 17.4, heightM: 6.9, globalX0M: 5.2, globalY0M: 33.5, clutter: 1 },
+  { id: "insemination", name: "Insemination", semantic: "Insemination", sowCount: 60, x0: 347, x1: 445, y0: 530, y1: 781, widthM: 11.6, heightM: 33.5, globalX0M: 24.2, globalY0M: 0.0, clutter: 2 },
+  { id: "farrowing", name: "Farrowing", semantic: "Farrowing", sowCount: 178, x0: 623, x1: 858, y0: 530, y1: 781, widthM: 28.2, heightM: 33.5, globalX0M: 57.2, globalY0M: 0.0, clutter: 4 },
+  { id: "gilts", name: "Gilts", semantic: "Gilts", sowCount: 300, x0: 984, x1: 1120, y0: 530, y1: 781, widthM: 16.3, heightM: 33.5, globalX0M: 100.5, globalY0M: 0.0, clutter: 2 },
 ];
 
 const LAAGVEEN_WALLS = [
@@ -33,9 +33,9 @@ const LAAGVEEN_WALLS = [
 ];
 
 const VAN_DUINHOVEN_REGIONS = [
-  { id: "gestation-654", name: "Gestation A", semantic: "Gestation", sowCount: 654, x0: 69, x1: 824, y0: 40, y1: 241, widthM: 96.3, heightM: 21.6, clutter: 1,
+  { id: "gestation-654", name: "Gestation A", semantic: "Gestation", sowCount: 654, x0: 69, x1: 824, y0: 40, y1: 241, widthM: 96.3, heightM: 23.8, clutter: 1,
     points: [[69, 40], [824, 40], [824, 221], [690, 221], [690, 241], [69, 241]] },
-  { id: "insemination-88", name: "Insemination", semantic: "Insemination", sowCount: 88, x0: 705, x1: 960, y0: 241, y1: 318, widthM: 31.9, heightM: 9.3, clutter: 2 },
+  { id: "insemination-88", name: "Insemination", semantic: "Insemination", sowCount: 88, x0: 705, x1: 960, y0: 241, y1: 318, widthM: 31.9, heightM: 8.3, clutter: 2 },
   { id: "farrowing-130", name: "Farrowing A", semantic: "Farrowing", sowCount: 130, x0: 705, x1: 1052, y0: 318, y1: 488, widthM: 44.5, heightM: 18.6, clutter: 4 },
   { id: "farrowing-150", name: "Farrowing B", semantic: "Farrowing", sowCount: 150, x0: 811, x1: 1074, y0: 502, y1: 782, widthM: 36.0, heightM: 41.3, clutter: 4,
     points: [[811, 502], [1074, 502], [1074, 700], [1022, 700], [1022, 782], [811, 782]] },
@@ -54,11 +54,48 @@ const VAN_DUINHOVEN_WALLS = [
   [[407, 715], [690, 715]], [[407, 715], [407, 823]], [[407, 823], [690, 823]],
 ];
 
+const WOENSDRECHT_REGIONS = [
+  { id: "gilts-400", name: "Gilts", semantic: "Gilts", sowCount: 400,
+    x0: 641, x1: 716, y0: 65, y1: 478, widthM: 10.0, heightM: 55.0, clutter: 2,
+    points: [[641, 98], [674, 98], [674, 65], [716, 65], [716, 478], [641, 478]] },
+  { id: "farrowing-110", name: "Farrowing A", semantic: "Farrowing", sowCount: 110,
+    x0: 70, x1: 196, y0: 580, y1: 820, widthM: 17.6, heightM: 32.0, clutter: 4 },
+  { id: "farrowing-208", name: "Farrowing B", semantic: "Farrowing", sowCount: 208,
+    x0: 203, x1: 402, y0: 580, y1: 820, widthM: 26.5, heightM: 32.0, clutter: 4 },
+  { id: "gestation-256", name: "Gestation A", semantic: "Gestation", sowCount: 256,
+    x0: 402, x1: 527, y0: 580, y1: 820, widthM: 16.8, heightM: 32.0, clutter: 1 },
+  { id: "insemination-198", name: "Insemination A", semantic: "Insemination", sowCount: 198,
+    x0: 527, x1: 629, y0: 580, y1: 820, widthM: 13.6, heightM: 32.0, clutter: 2,
+    points: [[527, 580], [629, 580], [629, 793], [600, 793], [600, 820], [527, 820]] },
+  { id: "insemination-168", name: "Insemination B", semantic: "Insemination", sowCount: 168,
+    x0: 641, x1: 737, y0: 580, y1: 820, widthM: 12.9, heightM: 32.0, clutter: 2 },
+  { id: "gestation-448", name: "Gestation B", semantic: "Gestation", sowCount: 448,
+    x0: 737, x1: 962, y0: 580, y1: 820, widthM: 30.0, heightM: 32.0, clutter: 1 },
+];
+
+const WOENSDRECHT_WALLS = [
+  [[320, 65], [641, 65]], [[641, 65], [641, 98]], [[641, 98], [674, 98]],
+  [[674, 98], [674, 65]], [[674, 65], [1045, 65]], [[1045, 65], [1045, 478]],
+  [[1045, 478], [641, 478]], [[629, 478], [320, 478]], [[320, 65], [320, 580]],
+  [[629, 478], [629, 580]], [[641, 478], [641, 580]], [[712, 478], [712, 580]],
+  [[70, 580], [629, 580]], [[641, 580], [1045, 580]], [[70, 580], [70, 820]], [[1045, 580], [1045, 820]],
+  [[70, 820], [600, 820]], [[600, 820], [600, 793]], [[600, 793], [641, 793]],
+  [[641, 793], [641, 820]], [[641, 820], [1045, 820]],
+  [[196, 580], [196, 820]], [[203, 580], [203, 820]],
+];
+
 const FARMS = {
   laagveen: {
     id: "laagveen", name: "Laagveen", data: window.OPTIMIZED_LAYOUT_DATA,
     minGateways: window.OPTIMIZED_LAYOUT_DATA?.minGatewayCount ?? 10,
-    maxGateways: window.OPTIMIZED_LAYOUT_DATA?.maxGatewayCount ?? 28, pixelToMetre: 0.12,
+    maxGateways: window.OPTIMIZED_LAYOUT_DATA?.maxGatewayCount ?? 32, pixelToMetre: 0.12,
+    physicalMode: "region-global",
+    physicalBlocks: [
+      { x0: 278, x1: 1143, y0: 13, y1: 241, globalX0M: 0, globalY0M: -87.8667, widthM: 117, heightM: 40 },
+      { x0: 349, x1: 1143, y0: 254, y1: 483, globalX0M: 0, globalY0M: -46.2667, widthM: 117, heightM: 40 },
+      { x0: 147, x1: 1120, y0: 530, y1: 781, globalX0M: 0, globalY0M: 0, widthM: 117, heightM: 33.5 },
+      { x0: 190, x1: 1080, y0: 781, y1: 835, globalX0M: 5.2, globalY0M: 33.5, widthM: 111.6, heightM: 6.9 },
+    ],
     regions: LAAGVEEN_REGIONS, walls: LAAGVEEN_WALLS,
     semantics: ["Gestation", "Insemination", "Farrowing", "Gilts"],
     coverageRects: [
@@ -71,18 +108,20 @@ const FARMS = {
       { regionId: "gestation-a", x: 288, y: 27, width: 129, label: "GESTATION A" },
       { regionId: "gestation-b", x: 393, y: 423, width: 154, label: "GESTATION B", rotate: -90 },
       { regionId: "gestation-c", x: 158, y: 544, width: 166, label: "GESTATION C" },
+      { regionId: "gestation-d", x: 341, y: 794, width: 128, height: 26, label: "GESTATION C2", small: true },
       { regionId: "insemination", x: 413, y: 753, width: 195, label: "INSEMINATION", rotate: -90 },
       { regionId: "farrowing", x: 642, y: 544, width: 197, label: "FARROWING" },
       { regionId: "gilts", x: 994, y: 544, width: 116, label: "GILTS" },
     ],
     dynamicBase: false,
-    receptionHelp: "Tagged areas expected to receive a usable signal from at least one gateway.",
+    receptionHelp: "Chance of usable reception in the weaker spots of the least-covered room.",
   },
   "van-duinhoven-oss": {
     id: "van-duinhoven-oss", name: "van Duinhoven Oss", data: window.VAN_DUINHOVEN_LAYOUT_DATA,
-    minGateways: window.VAN_DUINHOVEN_LAYOUT_DATA?.minGatewayCount ?? 5,
+    minGateways: window.VAN_DUINHOVEN_LAYOUT_DATA?.minGatewayCount ?? 9,
     maxGateways: window.VAN_DUINHOVEN_LAYOUT_DATA?.maxGatewayCount ?? 23,
-    pixelToMetre: 0.12, regions: VAN_DUINHOVEN_REGIONS, walls: VAN_DUINHOVEN_WALLS,
+    pixelToMetre: 0.12, physicalMode: "region-centred", referencePixelsPerMetre: 8.0,
+    regions: VAN_DUINHOVEN_REGIONS, walls: VAN_DUINHOVEN_WALLS,
     coverageInterestOnly: true,
     semantics: ["Gestation", "Insemination", "Farrowing"],
     coverageRects: [
@@ -187,11 +226,121 @@ const FARMS = {
       { x: 510, y: 844, text: "30.5 m" },
       { x: 1110, y: 618, text: "41.3 m", vertical: true },
     ],
-    receptionHelp: "Tagged-room locations expected to receive a usable signal from at least one gateway.",
+    receptionHelp: "Chance of usable reception in the weaker spots of the least-covered room.",
+  },
+  woensdrecht: {
+    id: "woensdrecht", name: "Woensdrecht", data: window.WOENSDRECHT_LAYOUT_DATA,
+    minGateways: window.WOENSDRECHT_LAYOUT_DATA?.minGatewayCount ?? 15,
+    maxGateways: window.WOENSDRECHT_LAYOUT_DATA?.maxGatewayCount ?? 36,
+    pixelToMetre: 1 / 7.5, physicalMode: "uniform",
+    regions: WOENSDRECHT_REGIONS, walls: WOENSDRECHT_WALLS,
+    coverageInterestOnly: true,
+    semantics: ["Gestation", "Insemination", "Farrowing", "Gilts"],
+    coverageRects: [
+      { x: 641, y: 65, width: 75, height: 413 },
+      { x: 70, y: 580, width: 126, height: 240 },
+      { x: 203, y: 580, width: 199, height: 240 },
+      { x: 402, y: 580, width: 125, height: 240 },
+      { x: 527, y: 580, width: 102, height: 240 },
+      { x: 641, y: 580, width: 96, height: 240 },
+      { x: 737, y: 580, width: 225, height: 240 },
+    ],
+    badges: [
+      { regionId: "gilts-400", x: 687, y: 174, width: 78, label: "GILTS", rotate: 90 },
+      { regionId: "farrowing-110", x: 75, y: 590, width: 118, label: "FARROWING A", small: true },
+      { regionId: "farrowing-208", x: 218, y: 590, width: 132, label: "FARROWING B", small: true },
+      { regionId: "gestation-256", x: 408, y: 590, width: 114, label: "GESTATION A", small: true },
+      { regionId: "insemination-198", x: 530, y: 590, width: 96, height: 44,
+        labelLines: ["INSEMINATION", "A"] },
+      { regionId: "insemination-168", x: 642, y: 590, width: 94, height: 44,
+        labelLines: ["INSEMINATION", "B"] },
+      { regionId: "gestation-448", x: 751, y: 590, width: 145, label: "GESTATION B" },
+    ],
+    dynamicBase: true,
+    shells: [
+      { points: [[320, 65], [641, 65], [641, 98], [674, 98], [674, 65], [1045, 65], [1045, 478], [320, 478]], pattern: "pen-grid" },
+      { x: 320, y: 478, width: 309, height: 102, service: true },
+      { x: 629, y: 478, width: 12, height: 102, corridor: true, pattern: "corridor-hatch" },
+      { x: 641, y: 478, width: 71, height: 102, service: true },
+      { x: 712, y: 478, width: 333, height: 102, service: true },
+      { points: [[70, 580], [1045, 580], [1045, 820], [641, 820], [641, 793],
+        [600, 793], [600, 820], [70, 820]], pattern: "pen-grid" },
+      { x: 196, y: 580, width: 7, height: 240, corridor: true, pattern: "corridor-hatch" },
+      { x: 629, y: 580, width: 12, height: 213, corridor: true, pattern: "corridor-hatch" },
+      { x: 962, y: 580, width: 83, height: 240, service: true },
+    ],
+    aisles: [
+      { x: 320, y: 266, width: 725, height: 16 },
+      { x: 70, y: 687, width: 892, height: 16 },
+    ],
+    detailGrids: [
+      { x: 641, y: 98, width: 33, height: 380, columns: 1, rows: 5 },
+      { x: 674, y: 65, width: 42, height: 413, columns: 1, rows: 5 },
+      { x: 70, y: 580, width: 126, height: 240, columns: 4, rows: 4 },
+      { x: 203, y: 580, width: 199, height: 240, columns: 6, rows: 4 },
+      { x: 402, y: 580, width: 125, height: 240, columns: 4, rows: 4 },
+      { x: 527, y: 580, width: 73, height: 240, columns: 2, rows: 4 },
+      { x: 600, y: 580, width: 29, height: 213, columns: 1, rows: 3 },
+      { x: 641, y: 580, width: 96, height: 240, columns: 3, rows: 4 },
+      { x: 737, y: 580, width: 225, height: 240, columns: 6, rows: 4 },
+    ],
+    constructionLines: [
+      [[320, 65], [641, 65]], [[641, 65], [641, 98]], [[641, 98], [674, 98]],
+      [[674, 98], [674, 65]], [[674, 65], [1045, 65]], [[1045, 65], [1045, 478]],
+      [[1045, 478], [641, 478]], [[629, 478], [320, 478]], [[320, 478], [320, 65]], [[320, 266], [1045, 266]], [[320, 282], [1045, 282]],
+      [[641, 98], [674, 98]], [[674, 65], [716, 65]], [[641, 98], [641, 478]], [[716, 65], [716, 478]],
+      [[320, 478], [320, 580]], [[629, 478], [629, 580]], [[641, 478], [641, 580]], [[712, 478], [712, 580]],
+      [[70, 580], [629, 580]], [[641, 580], [1045, 580]], [[70, 580], [70, 820]], [[1045, 580], [1045, 820]],
+      [[70, 820], [600, 820]], [[600, 820], [600, 793]], [[600, 793], [641, 793]],
+      [[641, 793], [641, 820]], [[641, 820], [1045, 820]],
+      [[196, 580], [196, 820]], [[203, 580], [203, 820]], [[402, 580], [402, 820]],
+      [[527, 580], [527, 820]], [[629, 580], [629, 793]], [[641, 580], [641, 820]],
+      [[737, 580], [737, 820]], [[962, 580], [962, 820]], [[70, 687], [962, 687]], [[70, 703], [962, 703]],
+    ],
+    serviceDetails: [
+      { type: "rect", x: 565, y: 488, width: 39, height: 20 },
+      { type: "rect", x: 565, y: 516, width: 39, height: 20 },
+      { type: "rect", x: 565, y: 544, width: 39, height: 25 },
+      { type: "circle", cx: 575, cy: 526, r: 4 },
+      { type: "circle", cx: 594, cy: 526, r: 4 },
+      { type: "rect", x: 668, y: 489, width: 36, height: 23 },
+      { type: "rect", x: 668, y: 520, width: 36, height: 44 },
+      { type: "line", x1: 676, y1: 531, x2: 696, y2: 531 },
+      { type: "line", x1: 676, y1: 542, x2: 696, y2: 542 },
+      { type: "line", x1: 676, y1: 553, x2: 696, y2: 553 },
+      { type: "circle", cx: 750, cy: 529, r: 13 },
+      { type: "circle", cx: 788, cy: 529, r: 13 },
+      { type: "circle", cx: 826, cy: 529, r: 13 },
+      { type: "circle", cx: 864, cy: 529, r: 13 },
+      { type: "circle", cx: 902, cy: 529, r: 13 },
+      { type: "line", x1: 978, y1: 610, x2: 1028, y2: 610 },
+      { type: "line", x1: 978, y1: 650, x2: 1028, y2: 650 },
+      { type: "line", x1: 978, y1: 690, x2: 1028, y2: 690 },
+      { type: "line", x1: 978, y1: 730, x2: 1028, y2: 730 },
+      { type: "line", x1: 978, y1: 770, x2: 1028, y2: 770 },
+    ],
+    planLabels: [
+      { x: 445, y: 240, text: "UNTAGGED STABLE" },
+      { x: 842, y: 240, text: "UNTAGGED STABLE" },
+      { x: 406, y: 535, text: "ACCESS / SERVICE" },
+      { x: 686, y: 540, lines: ["OFFICE", "TECHNICAL"], small: true },
+      { x: 826, y: 566, text: "TECHNICAL EQUIPMENT", small: true, centered: true },
+      { x: 638, y: 704, text: "SERVICE", vertical: true },
+      { x: 1004, y: 686, lines: ["UNTAGGED", "SERVICE"], small: true },
+    ],
+    dimensions: [
+      { x: 530, y: 844, text: "130 m" },
+      { x: 1067, y: 700, text: "32 m", vertical: true },
+      { x: 677, y: 51, text: "10 m" },
+      { x: 747, y: 273, text: "55 m", vertical: true },
+    ],
+    receptionHelp: "Chance of usable reception in the weaker spots of the least-covered room.",
   },
 };
 
-if (!FARMS.laagveen.data || !FARMS["van-duinhoven-oss"].data) throw new Error("Precomputed farm layouts are unavailable.");
+if (!FARMS.laagveen.data || !FARMS["van-duinhoven-oss"].data || !FARMS.woensdrecht.data) {
+  throw new Error("Precomputed farm layouts are unavailable.");
+}
 
 const elements = {
   base: document.getElementById("mapBase"), dynamicBase: document.getElementById("dynamicFarmBase"),
@@ -210,10 +359,10 @@ const elements = {
   reset: document.getElementById("resetButton"), activeGatewayCount: document.getElementById("activeGatewayCount"),
   recommendationCard: document.getElementById("recommendationCard"), currentGatewayTitle: document.getElementById("currentGatewayTitle"),
   recommendationTitle: document.getElementById("recommendationTitle"), recommendationText: document.getElementById("recommendationText"),
-  oneAnchorValue: document.getElementById("oneAnchorValue"), outageValue: document.getElementById("outageValue"),
+  oneAnchorValue: document.getElementById("oneAnchorValue"),
   roomTypeValue: document.getElementById("roomTypeValue"), oneAnchorBest: document.getElementById("oneAnchorBest"),
-  outageBest: document.getElementById("outageBest"), roomTypeBest: document.getElementById("roomTypeBest"),
-  oneAnchorComparison: document.getElementById("oneAnchorComparison"), outageComparison: document.getElementById("outageComparison"),
+  roomTypeBest: document.getElementById("roomTypeBest"),
+  oneAnchorComparison: document.getElementById("oneAnchorComparison"),
   roomTypeComparison: document.getElementById("roomTypeComparison"),
   capacityMetricBlock: document.getElementById("capacityMetricBlock"), capacityLoadValue: document.getElementById("capacityLoadValue"),
   capacityLoadStatus: document.getElementById("capacityLoadStatus"), capacityMetricHelp: document.getElementById("capacityMetricHelp"),
@@ -309,9 +458,19 @@ function renderDynamicBase() {
   elements.dynamicBase.appendChild(serviceDetails);
   const labels = createSvgElement("g", { class: "floor-labels", "aria-hidden": "true" });
   for (const item of current.planLabels || []) {
-    const label = createSvgElement("text", { class: `context-label${item.vertical ? " vertical" : ""}${item.small ? " small" : ""}`, x: item.x, y: item.y });
-    label.textContent = item.text;
-    labels.appendChild(label);
+    const labelClass = `context-label${item.vertical ? " vertical" : ""}${item.small ? " small" : ""}`;
+    if (item.lines?.length) {
+      item.lines.forEach((line, index) => {
+        const label = createSvgElement("text", { class: labelClass, x: item.x, y: item.y + index * 13, "text-anchor": "middle" });
+        label.textContent = line;
+        labels.appendChild(label);
+      });
+    } else {
+      const label = createSvgElement("text", { class: labelClass, x: item.x, y: item.y,
+        "text-anchor": item.centered ? "middle" : undefined });
+      label.textContent = item.text;
+      labels.appendChild(label);
+    }
   }
   for (const item of current.dimensions) {
     const label = createSvgElement("text", { class: `dimension${item.vertical ? " vertical" : ""}`, x: item.x, y: item.y });
@@ -334,12 +493,21 @@ function renderRoomBoundaries() {
   for (const item of farm().badges) {
     const region = regionById(item.regionId);
     const transform = `translate(${item.x} ${item.y})${item.rotate ? ` rotate(${item.rotate})` : ""}`;
-    const group = createSvgElement("g", { class: `room-badge ${region.semantic.toLowerCase()}`, transform });
-    group.appendChild(createSvgElement("rect", { class: "badge-bg", width: item.width, height: 31, rx: 7 }));
-    group.appendChild(createSvgElement("rect", { class: "badge-accent", width: 8, height: 31, rx: 4 }));
-    const label = createSvgElement("text", { x: 19, y: 21 });
-    label.textContent = item.label;
-    group.appendChild(label);
+    const height = item.height || 31, stacked = Boolean(item.labelLines?.length);
+    const group = createSvgElement("g", { class: `room-badge ${region.semantic.toLowerCase()}${item.small ? " compact-label" : ""}${stacked ? " stacked-label" : ""}`, transform });
+    group.appendChild(createSvgElement("rect", { class: "badge-bg", width: item.width, height, rx: 7 }));
+    group.appendChild(createSvgElement("rect", { class: "badge-accent", width: 8, height, rx: 4 }));
+    if (stacked) {
+      item.labelLines.forEach((line, index) => {
+        const label = createSvgElement("text", { x: (item.width + 8) / 2, y: 17 + index * 15, "text-anchor": "middle" });
+        label.textContent = line;
+        group.appendChild(label);
+      });
+    } else {
+      const label = createSvgElement("text", { x: 19, y: 21 });
+      label.textContent = item.label;
+      group.appendChild(label);
+    }
     badges.appendChild(group);
   }
   elements.roomBoundaries.appendChild(badges);
@@ -375,11 +543,43 @@ function countWallCrossings(x1, y1, x2, y2) {
   return farm().walls.reduce((count, [start, end]) => count + (segmentIntersection([x1, y1], [x2, y2], start, end) ? 1 : 0), 0);
 }
 
+function normalizedLocalMetres(item, x, y) {
+  return [
+    (x - item.x0) * item.widthM / (item.x1 - item.x0),
+    (y - item.y0) * item.heightM / (item.y1 - item.y0),
+  ];
+}
+
+function physicalPoint(x, y, preferredRegion = null) {
+  const current = farm(), region = preferredRegion || regionAt(x, y);
+  if (region && current.physicalMode === "region-global") {
+    const [localX, localY] = normalizedLocalMetres(region, x, y);
+    return [region.globalX0M + localX, region.globalY0M + localY];
+  }
+  if (region && current.physicalMode === "region-centred") {
+    const [localX, localY] = normalizedLocalMetres(region, x, y);
+    const scale = current.referencePixelsPerMetre;
+    const centreX = (region.x0 + region.x1) / (2 * scale);
+    const centreY = (region.y0 + region.y1) / (2 * scale);
+    return [centreX + localX - region.widthM / 2, centreY + localY - region.heightM / 2];
+  }
+  if (!region && current.physicalMode === "region-global") {
+    const block = current.physicalBlocks?.find((item) => x >= item.x0 && x <= item.x1 && y >= item.y0 && y <= item.y1);
+    if (block) {
+      const [localX, localY] = normalizedLocalMetres(block, x, y);
+      return [block.globalX0M + localX, block.globalY0M + localY];
+    }
+  }
+  return [x * current.pixelToMetre, y * current.pixelToMetre];
+}
+
 function signalDbm(x, y, gateway, wallLossDb) {
-  const dx = (x - gateway.x) * farm().pixelToMetre, dy = (y - gateway.y) * farm().pixelToMetre;
+  const localRegion = regionAt(x, y), gatewayRegion = regionById(gateway.regionId);
+  const [xM, yM] = physicalPoint(x, y, localRegion);
+  const [gatewayXM, gatewayYM] = physicalPoint(gateway.x, gateway.y, gatewayRegion);
+  const dx = xM - gatewayXM, dy = yM - gatewayYM;
   const heightDeltaM = Number(farmData().mountingModel?.verticalSeparationM ?? DEFAULT_GATEWAY_HEIGHT_DELTA_M);
   const distanceM = Math.sqrt(dx * dx + dy * dy + heightDeltaM ** 2);
-  const localRegion = regionAt(x, y);
   return -36.5 - 22 * Math.log10(Math.max(distanceM, 1))
     - countWallCrossings(x, y, gateway.x, gateway.y) * wallLossDb - (localRegion ? localRegion.clutter : 1.5);
 }
@@ -516,8 +716,11 @@ function boxesOverlap(a, b, padding = 3) {
 }
 
 function badgeBounds() {
-  return farm().badges.map((item) => ({ x: item.rotate ? item.x - 31 : item.x, y: item.rotate ? item.y - item.width : item.y,
-    width: item.rotate ? 31 : item.width, height: item.rotate ? item.width : 31 }));
+  return farm().badges.map((item) => {
+    const height = item.height || 31;
+    return { x: item.rotate ? item.x - height : item.x, y: item.rotate ? item.y - item.width : item.y,
+      width: item.rotate ? height : item.width, height: item.rotate ? item.width : height };
+  });
 }
 
 function resolveAllDistanceLabelCollisions() {
@@ -590,8 +793,8 @@ function renderGatewayMarkers() {
       transform: `translate(${gateway.x} ${gateway.y})`, tabindex: "0", role: "img",
       "aria-label": `${gateway.id}, ${displayRegion}. Focus or hover to show distances to the nearest room boundaries.`,
       "data-gateway-id": gateway.id, "data-region-id": gateway.regionId });
-    group.appendChild(createSvgElement("circle", { class: "halo", r: 16 }));
-    group.appendChild(createSvgElement("circle", { class: "core", r: 11 }));
+    group.appendChild(createSvgElement("circle", { class: "halo", r: 13 }));
+    group.appendChild(createSvgElement("circle", { class: "core", r: 10 }));
     const text = createSvgElement("text", { x: 0, y: 0 }); text.textContent = gateway.id; group.appendChild(text);
     group.addEventListener("mouseenter", () => setHoveredGateway(gateway.id)); group.addEventListener("mouseleave", () => clearHoveredGateway(gateway.id));
     group.addEventListener("focus", () => setHoveredGateway(gateway.id)); group.addEventListener("blur", () => clearHoveredGateway(gateway.id));
@@ -601,59 +804,86 @@ function renderGatewayMarkers() {
 
 function renderGatewayList() {
   elements.gatewayList.replaceChildren();
-  const regionGatewayCounts = activeGateways().reduce((counts, gateway) => {
-    counts[gateway.regionId] = (counts[gateway.regionId] || 0) + 1;
-    return counts;
-  }, {});
   for (const gateway of activeGateways()) {
     const region = regionById(gateway.regionId);
     const displayRegion = region?.name || gateway.region;
-    const assignedSows = region?.sowCount ? Math.round(region.sowCount / regionGatewayCounts[gateway.regionId]) : null;
+    const assignedSows = Math.round(gateway.assignedSows);
     const row = document.createElement("div"); row.className = "gateway-item"; row.dataset.gatewayId = gateway.id;
     row.innerHTML = `<span class="gateway-id room-${gateway.semantic.toLowerCase()}">${gateway.id}</span>
-      <span class="gateway-copy"><strong>${displayRegion}</strong><span>Room grid: ${gateway.xM} m × ${gateway.yM} m${assignedSows ? ` · ≈${assignedSows} sows assigned` : ""}</span></span>
+      <span class="gateway-copy"><strong>${displayRegion}</strong><span>Room grid: ${Number(gateway.xM.toFixed(2))} m × ${Number(gateway.yM.toFixed(2))} m · ≈${assignedSows} sows</span></span>
       <span class="gateway-antenna">${gateway.antenna}</span>`;
     elements.gatewayList.appendChild(row);
   }
 }
 
 function bestMetrics() {
-  return Object.values(farmData().layouts).reduce((best, layout) => ({ one: Math.max(best.one, layout.metrics.one),
-    outage: Math.max(best.outage, layout.metrics.outage), room: Math.max(best.room, layout.metrics.roomOverall) }), { one: 0, outage: 0, room: 0 });
+  const scores = Object.values(farmData().layouts).map(layout => layout.metrics);
+  return { one: Math.max(...scores.map(s => s.one)), room: Math.max(...scores.map(s => s.roomOverall)) };
 }
 
 function updateRecommendation(count) {
-  const card = elements.recommendationCard, best = recommendedCount(), score = currentLayout().metrics;
-  const capacity = farmData().capacityModel;
-  card.classList.remove("optimal", "under", "over"); elements.recommendationTitle.textContent = `${best} gateways`;
+  const best = recommendedCount();
+  const card = elements.recommendationCard;
+  card.classList.remove("optimal", "under", "over");
+  card.classList.add(count === best ? "optimal" : count < best ? "under" : "over");
   elements.currentGatewayTitle.textContent = `${count} gateways`;
-  if (farm().geometryPending) {
-    card.classList.add("under"); elements.recommendationTitle.textContent = "Recalculation pending";
-    elements.recommendationText.textContent = "Floor plan corrected; gateway results remain provisional until the geometry is approved.";
-    return;
-  }
-  if (count < best) {
-    const difference = best - count; card.classList.add("under");
-    if (capacity && !score.capacityTargetMet) {
-      elements.recommendationText.textContent = `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} below the best balance and exceeds the ≈100-sow planning target.`;
-    } else if (capacity && !score.capacityOutageHardMet) {
-      elements.recommendationText.textContent = `The normal-load target is met, but this count cannot keep every room at or below 150 sows after one gateway outage.`;
-    } else if (capacity) {
-      elements.recommendationText.textContent = `Capacity targets are met, but the best modeled performance–gateway balance starts at ${best}.`;
-    } else {
-      elements.recommendationText.textContent = `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} below the best balance.`;
-    }
-  } else if (count === best) {
-    card.classList.add("optimal");
-    elements.recommendationText.textContent = capacity
-      ? `${best} is the fewest count meeting the capacity limits and the best modeled performance–gateway balance.`
-      : `${best} is the fewest count at the best modeled performance–gateway balance.`;
+  elements.recommendationTitle.textContent = `${best} gateways`;
+  const data = farmData();
+  const selected = currentLayout();
+  const records = Object.values(data.layouts);
+  const threshold = data.minimumGainPerGateway;
+  const bestScore = data.layouts[String(best)].evaluation.radioScore;
+  if (count === best) {
+    const slopes = records.filter(l => l.gatewayCount > best && l.metrics.capacityTargetMet)
+      .map(l => (l.evaluation.radioScore - bestScore) / (l.gatewayCount - best));
+    const gain = Math.max(0, ...slopes);
+    elements.recommendationText.textContent = slopes.length
+      ? `Larger plans that meet the load target gain at most ${gain.toFixed(2)} performance points per extra gateway on average. The budget threshold is ${threshold}.`
+      : "This is the highest tested count that meets the gateway load target.";
   } else {
-    const difference = count - best; card.classList.add("over");
-    elements.recommendationText.textContent = capacity
-      ? `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} above the best balance; the extra gateways do not improve the overall modeled balance.`
-      : `Current selection is ${difference} gateway${difference === 1 ? "" : "s"} above the best balance; the extra gateways do not improve the overall modeled balance.`;
+    const delta = selected.evaluation.radioScore - bestScore;
+    const n = Math.abs(count - best);
+    const performance = Math.abs(delta) < 0.005 ? "The combined score is effectively the same."
+      : `The combined score is ${Math.abs(delta).toFixed(2)} points ${delta < 0 ? "lower" : "higher"}.`;
+    elements.recommendationText.textContent = `${n} ${n === 1 ? "gateway" : "gateways"} ${count < best ? "fewer" : "more"} than the best balance. ${performance}`
+      + (selected.metrics.capacityTargetMet ? "" : " The busiest gateway exceeds the load target.");
   }
+  drawCountCurve(records, count, best);
+}
+
+function drawCountCurve(records, count, best) {
+  const svg = document.getElementById("countCurve");
+  const layouts = [...records].sort((a, b) => a.gatewayCount - b.gatewayCount);
+  const scores = layouts.map(l => l.evaluation.radioScore);
+  const lo = Math.floor(Math.min(...scores));
+  const hi = Math.max(lo + 1, Math.ceil(Math.max(...scores)));
+  const minCount = layouts[0].gatewayCount, maxCount = layouts[layouts.length - 1].gatewayCount;
+  const x = n => 30 + (n - minCount) * 250 / Math.max(1, maxCount - minCount);
+  const y = v => 77 - (v - lo) * 65 / (hi - lo);
+  const add = (type, attrs, label) => {
+    const el = createSvgElement(type, attrs);
+    if (label !== undefined) el.textContent = label;
+    svg.appendChild(el);
+    return el;
+  };
+  svg.replaceChildren();
+  for (const level of [lo, hi]) {
+    add("line", {x1:30, x2:280, y1:y(level), y2:y(level), stroke:"#b4c6c4"});
+    add("text", {x:24, y:y(level)+4, "text-anchor":"end"}, level);
+  }
+  add("polyline", {points:layouts.map(l => `${x(l.gatewayCount)},${y(l.evaluation.radioScore)}`).join(" "),
+    fill:"none", stroke:"#687b78", "stroke-width":1.4});
+  for (const layout of layouts) {
+    const n = layout.gatewayCount, cx = x(n), cy = y(layout.evaluation.radioScore);
+    if (n === count) add("circle", {cx, cy, r:5.5, fill:"none", stroke:"#172f39", "stroke-width":1.5});
+    const dot = add("circle", {cx, cy, r:n === best ? 3.8 : 2.7, fill:layout.metrics.capacityTargetMet ? "#26704d" : "#9ba6a5"});
+    const title = createSvgElement("title", {});
+    title.textContent = `${n} gateways · ${layout.evaluation.radioScore.toFixed(2)} points`;
+    dot.appendChild(title);
+  }
+  for (const n of [minCount, maxCount]) add("text", {x:x(n), y:95, "text-anchor":"middle"}, n);
+  add("text", {x:155, y:95, "text-anchor":"middle"}, "Gateways");
+  document.getElementById("countCurveValue").textContent = `${count} gateways · ${currentLayout().evaluation.radioScore.toFixed(2)} out of 100 points`;
 }
 
 function setMetric(valueElement, bestElement, comparisonElement, value, best, digits = 0) {
@@ -662,26 +892,29 @@ function setMetric(valueElement, bestElement, comparisonElement, value, best, di
 }
 
 function updateDecision() {
+  if (farm().geometryPending) {
+    for (const element of [elements.oneAnchorValue, elements.roomTypeValue]) element.textContent = "—";
+    for (const element of [elements.oneAnchorBest, elements.roomTypeBest]) element.textContent = "pending";
+    for (const element of [elements.oneAnchorComparison, elements.roomTypeComparison]) element.textContent = "";
+    elements.capacityMetricBlock.hidden = true;
+    return;
+  }
   const score = currentLayout().metrics, best = bestMetrics();
   setMetric(elements.oneAnchorValue, elements.oneAnchorBest, elements.oneAnchorComparison, score.one, best.one);
-  setMetric(elements.outageValue, elements.outageBest, elements.outageComparison, score.outage, best.outage);
   setMetric(elements.roomTypeValue, elements.roomTypeBest, elements.roomTypeComparison, score.roomOverall, best.room, 1);
   const capacity = farmData().capacityModel;
   elements.capacityMetricBlock.hidden = !capacity;
   if (capacity) {
     const load = Number(score.capacityLoad);
-    elements.capacityMetricBlock.classList.toggle("capacity-warning", load > capacity.targetSowsPerGateway && load <= capacity.maximumSowsPerGateway);
-    elements.capacityMetricBlock.classList.toggle("capacity-over", load > capacity.maximumSowsPerGateway);
+    elements.capacityMetricBlock.classList.toggle("capacity-warning", !score.capacityTargetMet && score.capacityHardMet);
+    elements.capacityMetricBlock.classList.toggle("capacity-over", !score.capacityHardMet);
     elements.capacityLoadValue.textContent = `${load.toFixed(load % 1 ? 1 : 0)} sows`;
-    elements.capacityLoadStatus.textContent = load <= capacity.targetSowsPerGateway
+    elements.capacityLoadStatus.textContent = score.capacityTargetMet
       ? `(≤ ${capacity.targetSowsPerGateway} target)`
-      : load <= capacity.maximumSowsPerGateway
+      : score.capacityHardMet
         ? `(> ${capacity.targetSowsPerGateway} target)`
         : `(> ${capacity.maximumSowsPerGateway} limit)`;
-    const outageLoad = score.capacityOutageLoad;
-    elements.capacityMetricHelp.textContent = outageLoad == null
-      ? `Even room distribution. At least one room has no remaining gateway after a single local outage.`
-      : `Even room distribution. Worst load after one room gateway fails: ${Number(outageLoad).toFixed(Number(outageLoad) % 1 ? 1 : 0)} sows per gateway.`;
+    elements.capacityMetricHelp.textContent = "Estimated sows served by the busiest gateway when tags use the strongest signal in their room. Normal target ≈100, equipment limit 150.";
   }
 }
 
@@ -695,13 +928,18 @@ function updateOverlayControls() {
 
 function updateAll() {
   const count = clampGatewayCount(elements.gatewayCount.value); elements.gatewayCount.value = String(count);
-  elements.activeGatewayCount.textContent = String(count); hoveredGatewayId = null; updateRecommendation(count); updateDecision();
+  elements.activeGatewayCount.textContent = farm().geometryPending ? "—" : String(count);
+  hoveredGatewayId = null; updateRecommendation(count); updateDecision();
   updateOverlayControls(); renderGatewayMarkers(); renderGatewayList(); renderDistanceGuides(); drawCoverage();
 }
 
 function activateFarm() {
+  const pending = Boolean(farm().geometryPending);
   const { min, max } = gatewayRange(); elements.gatewayCount.min = String(min); elements.gatewayCount.max = String(max);
-  elements.gatewayCount.value = String(recommendedCount()); elements.gatewayRangeText.textContent = `Choose ${min}–${max}`;
+  elements.gatewayCount.value = String(recommendedCount()); elements.gatewayRangeText.textContent = pending ? "Calculation pending" : `Choose ${min}–${max}`;
+  elements.gatewayCount.disabled = pending; elements.decrease.disabled = pending; elements.increase.disabled = pending;
+  elements.showAllDistances.disabled = pending; elements.showCoverage.disabled = pending;
+  elements.showAllDistances.checked = false; elements.showCoverage.checked = !pending;
   elements.receptionMetricHelp.textContent = farm().receptionHelp; renderFarmPlan(); updateAll();
 }
 
@@ -718,8 +956,10 @@ elements.showAllDistances.addEventListener("change", () => { hoveredGatewayId = 
 elements.showCoverage.addEventListener("change", drawCoverage); elements.showWalls.addEventListener("change", updateOverlayControls);
 elements.showRooms.addEventListener("change", updateOverlayControls);
 elements.reset.addEventListener("click", () => {
+  const pending = Boolean(farm().geometryPending);
   elements.gatewayCount.value = String(recommendedCount()); elements.wallLoss.value = String(DEFAULT_WALL_LOSS);
-  elements.showAllDistances.checked = false; elements.showCoverage.checked = true; elements.showWalls.checked = true; elements.showRooms.checked = true;
+  elements.showAllDistances.checked = false; elements.showCoverage.checked = !pending;
+  elements.showWalls.checked = true; elements.showRooms.checked = true;
   hoveredGatewayId = null; scheduleUpdate();
 });
 

@@ -6,7 +6,7 @@
   <meta name="description" content="Interactive farm gateway placement and reception screening model.">
   <title>D-Care gateway planner</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f7d59'/%3E%3Cpath d='M14 40h36M20 40V23m12 17V14m12 26V27' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261126-height-225-v1">
+  <link rel="stylesheet" href="styles.css?v=20261201-placement-review-v1">
 </head>
 <body>
   <header class="app-header">
@@ -178,17 +178,18 @@
           <select id="farmSelect" aria-label="Farm">
             <option value="laagveen">Laagveen</option>
             <option value="van-duinhoven-oss">van Duinhoven Oss</option>
+            <option value="woensdrecht">Woensdrecht</option>
           </select>
         </div>
 
         <div class="gateway-count-row">
           <label class="field-label" for="gatewayCount">
             <span>Number of gateways</span>
-            <small id="gatewayRangeText">Choose 6–25</small>
+            <small id="gatewayRangeText">Choose 10–32</small>
           </label>
           <div class="stepper" aria-label="Select number of gateways">
             <button type="button" id="decreaseGateway" aria-label="Remove one gateway">−</button>
-            <input id="gatewayCount" type="number" min="6" max="25" step="1" value="19" inputmode="numeric">
+            <input id="gatewayCount" type="number" min="10" max="32" step="1" value="19" inputmode="numeric">
             <button type="button" id="increaseGateway" aria-label="Add one gateway">+</button>
           </div>
         </div>
@@ -201,44 +202,43 @@
             <div class="balance-main">
               <div class="balance-current">
                 <span class="balance-kicker">Current selection</span>
-                <strong id="currentGatewayTitle">19 gateways</strong>
+                <strong id="currentGatewayTitle">—</strong>
               </div>
               <div class="balance-best">
                 <span>Best balance</span>
-                <strong id="recommendationTitle">19 gateways</strong>
+                <strong id="recommendationTitle">—</strong>
               </div>
             </div>
-            <p id="recommendationText">19 best balances reception, room identification and outage resilience.</p>
+            <p id="recommendationText">—</p>
+            <details class="count-curve">
+              <summary>Compare performance by count</summary>
+              <svg id="countCurve" viewBox="0 0 292 105" role="img" aria-label="Modeled performance by gateway count"></svg>
+              <small id="countCurveValue"></small>
+              <small>The score averages reception and room identification across both radio ranges. Green points meet the 100-sow target.</small>
+            </details>
           </div>
 
           <div class="metric-grid" aria-label="Reception indicators">
             <div class="metric-block">
               <div class="metric-heading">
                 <span>Reception</span>
-                <span class="metric-value"><strong id="oneAnchorValue">98%</strong><small>(<span id="oneAnchorComparison">&lt;</span> best <span id="oneAnchorBest">99%</span>)</small></span>
+                <span class="metric-value"><strong id="oneAnchorValue">—</strong><small>(<span id="oneAnchorComparison">=</span> best <span id="oneAnchorBest">—</span>)</small></span>
               </div>
-              <p id="receptionMetricHelp">Tagged areas expected to receive a usable signal from at least one gateway.</p>
+              <p id="receptionMetricHelp">Chance of usable reception in the weaker spots of the least-covered room.</p>
             </div>
             <div class="metric-block">
               <div class="metric-heading">
                 <span>Room-type identification</span>
-                <span class="metric-value"><strong id="roomTypeValue">96.2%</strong><small>(<span id="roomTypeComparison">&lt;</span> best <span id="roomTypeBest">96.4%</span>)</small></span>
+                <span class="metric-value"><strong id="roomTypeValue">—</strong><small>(<span id="roomTypeComparison">&lt;</span> best <span id="roomTypeBest">—</span>)</small></span>
               </div>
-              <p>Overall modeled accuracy across tagged locations using the complete reception history from all gateways.</p>
-            </div>
-            <div class="metric-block">
-              <div class="metric-heading">
-                <span>After one outage</span>
-                <span class="metric-value"><strong id="outageValue">92%</strong><small>(<span id="outageComparison">&lt;</span> best <span id="outageBest">95%</span>)</small></span>
-              </div>
-              <p>Reception remaining after the single gateway whose failure causes the worst result.</p>
+              <p>Modeled accuracy from the tag’s signal history, including difficult corners where another room type has the stronger signal.</p>
             </div>
             <div class="metric-block" id="capacityMetricBlock" hidden>
               <div class="metric-heading">
                 <span>Busiest gateway load</span>
                 <span class="metric-value"><strong id="capacityLoadValue">—</strong><small id="capacityLoadStatus">(target ≤100)</small></span>
               </div>
-              <p id="capacityMetricHelp">Highest room load assuming sows are evenly divided between that room’s gateways.</p>
+              <p id="capacityMetricHelp">Estimated sows served by the busiest gateway when tags use the strongest signal in their room.</p>
             </div>
           </div>
         </div>
@@ -256,19 +256,20 @@
           <output id="wallLossValue" for="wallLoss">10 dB</output>
         </label>
         <input id="wallLoss" class="range" type="range" min="0" max="18" step="1" value="10">
-        <p class="field-help">Signal reduction for each red-wall crossing.</p>
+        <p class="field-help">Gateways sit at least 0.6 m from walls and room edges. The slider changes the heatmap. Performance figures assume 10 dB per main-wall crossing.</p>
 
         <div class="gateway-list-heading">
           <h3>Active gateways</h3>
-          <span id="activeGatewayCount">15</span>
+          <span id="activeGatewayCount">—</span>
         </div>
         <div class="gateway-list" id="gatewayList"></div>
       </section>
     </aside>
   </main>
 
-  <script src="optimized_layouts.js?v=20261126-height-225-v1"></script>
-  <script src="van_duinhoven_oss_layouts.js?v=20261126-height-225-v1"></script>
-  <script src="app.js?v=20261126-height-225-v1"></script>
+  <script src="optimized_layouts.js?v=20261201-placement-review-v1"></script>
+  <script src="van_duinhoven_oss_layouts.js?v=20261201-placement-review-v1"></script>
+  <script src="woensdrecht_layouts.js?v=20261201-placement-review-v1"></script>
+  <script src="app.js?v=20261201-placement-review-v1"></script>
 </body>
 </html>

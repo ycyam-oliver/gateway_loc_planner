@@ -217,6 +217,16 @@ select:focus-visible,
   letter-spacing: 0.055em;
 }
 
+.room-badge.compact-label text {
+  font-size: 12px;
+  letter-spacing: 0.035em;
+}
+
+.room-badge.stacked-label text {
+  font-size: 10px;
+  letter-spacing: 0.025em;
+}
+
 .building-shell {
   fill: #e8f2f4;
   stroke: #799198;
@@ -480,7 +490,7 @@ select:focus-visible,
 
 .gateway-marker text {
   fill: #ffffff;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
   text-anchor: middle;
   dominant-baseline: central;
@@ -698,6 +708,13 @@ select {
 
 .stepper button:hover {
   background: #deece4;
+}
+
+.stepper button:disabled,
+.stepper input:disabled {
+  color: #87958f;
+  background: #eef2f0;
+  cursor: not-allowed;
 }
 
 .stepper input {
@@ -1138,4 +1155,68 @@ select {
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+.reserve-marker .ring {
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: #0c3b48;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.reserve-marker.room-gestation .ring { stroke: #2f9b5f; }
+.reserve-marker.room-insemination .ring { stroke: #775bc1; }
+.reserve-marker.room-farrowing .ring { stroke: #4f788e; }
+.reserve-marker.room-gilts .ring { stroke: #e77735; }
+
+.reserve-marker text {
+  fill: #0c3b48;
+  font-size: 9px;
+  font-weight: 900;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.key-dot.reserve {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px dashed #0c3b48;
+}
+
+.gateway-id.reserve-id {
+  background: #ffffff;
+  color: #0c3b48;
+  border: 2px dashed currentColor;
+}
+
+.reserve-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #4a5b57;
+}
+
+.count-curve {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+}
+.count-curve summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.count-curve svg {
+  display: block;
+  width: 100%;
+  margin-top: 0.45rem;
+}
+.count-curve svg text {
+  font: 10px system-ui, sans-serif;
+  fill: #304746;
+}
+.count-curve small {
+  display: block;
+  margin-top: 0.25rem;
 }
