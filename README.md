@@ -21,7 +21,9 @@ The planner compares 60 layouts with all gateways operating. Reception and room 
 |---|---:|---:|---:|---:|---:|---:|
 | Laagveen | 19 | **19** | 98.99% | 98.48% | 93.05% | 100.0 sows |
 | van Duinhoven Oss | 16 | **15** | 99.94% | 99.93% | 94.93% | 99.1 sows |
-| Woensdrecht | 23 | **22** | 99.97% | 94.49% | 98.83% | 99.6 sows |
+| Woensdrecht | 23 | **22** | 99.97% | 94.65% | 98.60% | 99.0 sows |
+
+The 2 December Woensdrecht review kept H10 farther inside Farrowing B. On the 22-gateway plan, a neighboring room type dominates 32 of 3,008 tagged heatmap cells under the default wall-loss assumption.
 
 Each candidate stays at least 0.6 m from walls and room boundaries and at least 4 m from other gateways in its room. The assumed mounting height is 2.25 m. Sows are distributed uniformly in the tagged area and assigned to their strongest same-room gateway. The equipment ceiling is 150 sows per gateway. Centered and staggered rows, arrangements adapted to each room’s occupied shape, and freely adjusted positions competed in the search.
 
