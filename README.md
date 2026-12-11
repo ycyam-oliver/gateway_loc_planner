@@ -24,6 +24,7 @@ The planner compares 100 layouts with all gateways operating. Reception and room
 | Woensdrecht | 23 | **22** | 99.97% | 94.48% | 98.58% | 99.0 sows |
 | Willemsen | — | **32** | 100.00% | 91.73% | 99.89% | 100.0 sows |
 | Vossen | — | **24** | 100.00% | N/A | 100.00% | 98.6 sows |
+| Koen van Limpt | 18 | **19** | 99.83% | 95.74% | 98.26% | 99.0 sows |
 
 The 2 December Woensdrecht review kept H10 farther inside Farrowing B. In that review's 22-gateway plan, a neighboring room type dominates 32 of 3,008 tagged heatmap cells under the default wall-loss assumption.
 
@@ -121,6 +122,44 @@ Both farms use one fixed balanced pattern for every room/gateway-count pair. Inc
 
 The 11 December current-model rebuild discarded the earlier numeric-index catalogues, regenerated every reference and full score, and fingerprinted the executable model, candidate coordinates and demand grid. The audit now rejects a payload if its candidate count, candidate IDs, model fingerprint or exported coordinates differ from the current geometry. The clean rebuild changed Willemsen's all-count allocation path but retained the **32-gateway** recommendation; Vossen reproduced every existing layout exactly and retained **24 gateways**.
 
+## Koen van Limpt
+
+Koen van Limpt has five tagged rooms with 1,443 sows: upper Gestation A (967), Insemination (64), Farrowing (300), lower Gestation B (60) and lower Gilts (52). The upper building is scaled to 161.3 m × 31.6 m. Gestation A and Insemination are stepped rooms that share an open boundary. The lower tagged rooms are 9 m × 14.4 m and 6.5 m × 14.4 m, with no internal partitions. Untagged lower pens and the central gang remain visible for installation context.
+
+The upper building and the lower barn are **separate buildings, placed as drawn**, about 17.7 m apart at the same drawing scale. Each building's outer perimeter is a main wall. No internal main walls are modeled.
+
+### Optimized layouts (12 December 2026)
+
+Koen van Limpt was optimized with exactly the same model and rules as Willemsen and Vossen. **The range is 12–30 gateways.** The budget rule's best balance is 18:
+
+- Gestation A has a 2 × 5 grid;
+- Insemination has 2 gateways, Farrowing a row of 4, and Gestation B and Gilts one each;
+- the busiest gateway serves 99.0 sows.
+
+### Less leakage across the open Gestation A / Insemination boundary
+
+Gestation A and Insemination share a stepped boundary with no wall. In the first plan the lower Insemination gateway stood 1.7 m from Gestation A, so its signal was the strongest one in about 66 m² of Gestation A. A follow-up review relaxed the regular-pattern preference in these two stepped rooms and penalized such leaked spots. Every change was confirmed with the full classifier evaluation.
+
+- **At 18 gateways:**
+  - the lower Insemination gateway moved 1.5 m away from Gestation A, and Farrowing's first gateway moved 1.5 m towards the passage;
+  - Gestation A's leaked area fell to about 54 m², and room-type identification rose from 95.57% to 95.93%;
+  - every gateway is now at least 2.75 m from walls and room edges.
+- **At 19 gateways**, Gestation A gets its eleventh gateway first, in the step area beside Insemination. The other rooms get more coverage only from 20.
+  - Gestation A's leaked area falls to about 22 m², and short-range room-type identification rises to 97.1%.
+  - Gestation A's gateways are rearranged between 18 and 19. Keeping the 18-gateway grid and adding one gateway at the step scored lower.
+- **From 22 gateways**, Gestation A's twelfth gateway keeps the leakage low. The radio score is 0.5–1.1 points above the first plan at 19–30.
+
+The cost is at 15–17 gateways (0.3–0.4 points lower). There Farrowing has only three gateways, so the Insemination gateway also has to cover the passage side.
+
+**Recommended: 19 gateways.** Room identification in the Gestation A / Insemination corner matters to the farm team, so 19 is shown as the best balance; the budget rule alone would pick 18.
+
+At 19, Gestation A's step-area gateway raises difficult-corner room identification:
+
+- nominal range: 79.2%, against 77.6% at 18;
+- short range: 84.0%, against 78.3% at 18.
+
+The overall score is 97.73 at 19 against 97.66 at 18.
+
 ## Files
 
 - `index.html` contains the accessible page structure.
@@ -130,6 +169,7 @@ The 11 December current-model rebuild discarded the earlier numeric-index catalo
 - `woensdrecht_layouts.js` contains the generated Woensdrecht layouts.
 - `willemsen_layouts.js` contains the generated Willemsen layouts.
 - `vossen_layouts.js` contains the generated Vossen layouts.
+- `koen_van_limpt_layouts.js` contains the generated Koen van Limpt layouts.
 - `app.js` contains the farm switch, redrawn geometry, wall-aware heatmap, distance guides and decision logic.
 
 The offline optimization scripts and private source drawings are intentionally not required by, or included in, this public website repository.
@@ -139,10 +179,10 @@ No external libraries, fonts, trackers or network requests are used.
 ## Model interpretation
 
 - Signal strength uses distance, a nominal 2.25 m gateway height, a representative 0.70 m tag height, room clutter and an assumed loss for every reviewed main-wall crossing.
-- Physical distance is scale-aware: exact block/room dimensions for Laagveen and van Duinhoven, the verified 7.5 drawing-unit/m scale for Woensdrecht, supplied longitudinal dimensions plus drawing-derived widths for Willemsen, and 144 × 62.3 m for Vossen. Drawing coordinates are still used to count reviewed main-wall crossings.
+- Physical distance is scale-aware: exact block/room dimensions for Laagveen and van Duinhoven, the verified 7.5 drawing-unit/m scale for Woensdrecht, supplied longitudinal dimensions plus drawing-derived widths for Willemsen, 144 × 62.3 m for Vossen, and a uniform 6.683 drawing-unit/m scale for Koen van Limpt. Drawing coordinates are still used to count reviewed main-wall crossings.
 - Room-type identification uses repeated eight-scan gateway detection and RSSI histories. The displayed overall score includes the difficult 10% of locations instead of hiding them behind easier areas.
 - The heatmap shows the dominant room-type signal at each location. Hue identifies Gestation, Insemination, Farrowing or Gilts where present; saturation indicates strength and close contests are muted.
-- The gateway count and display layers remain interactive for all five farms. The wall-loss control is disabled for Willemsen and Vossen because no main walls are modeled there.
+- The gateway count and display layers are interactive for all six farms. The wall-loss control is disabled where no main walls are modeled.
 - Results are screening estimates. Real antenna patterns, tag sensitivity, mounting height, animals, equipment and wall materials still require an on-farm calibration survey.
 
 ## GitHub Pages deployment

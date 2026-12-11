@@ -106,6 +106,26 @@ const VOSSEN_REGIONS = [
     globalX0M: 0, globalY0M: 0, clutter: 1 },
 ];
 
+const KOEN_VAN_LIMPT_REGIONS = [
+  { id: "gestation-967", name: "Gestation A", semantic: "Gestation", sowCount: 967,
+    x0: 35, x1: 606, y0: 150, y1: 361, widthM: 85.45, heightM: 31.6,
+    globalX0M: 0, globalY0M: 0, clutter: 1,
+    points: [[35,150],[572,150],[572,249],[606,249],[606,361],[35,361]] },
+  { id: "insemination-64", name: "Insemination", semantic: "Insemination", sowCount: 64,
+    x0: 572, x1: 670, y0: 150, y1: 361, widthM: 14.66, heightM: 31.6,
+    globalX0M: 80.36, globalY0M: 0, clutter: 2,
+    points: [[572,150],[670,150],[670,361],[606,361],[606,249],[572,249]] },
+  { id: "farrowing-300", name: "Farrowing", semantic: "Farrowing", sowCount: 300,
+    x0: 685, x1: 1113, y0: 150, y1: 361, widthM: 64.04, heightM: 31.6,
+    globalX0M: 97.26, globalY0M: 0, clutter: 4 },
+  { id: "gestation-60", name: "Gestation B", semantic: "Gestation", sowCount: 60,
+    x0: 163, x1: 223, y0: 479, y1: 575, widthM: 9.0, heightM: 14.4,
+    globalX0M: 19.15, globalY0M: 49.23, clutter: 1 },
+  { id: "gilts-52", name: "Gilts", semantic: "Gilts", sowCount: 52,
+    x0: 688, x1: 732, y0: 479, y1: 575, widthM: 6.5, heightM: 14.4,
+    globalX0M: 97.65, globalY0M: 49.23, clutter: 2 },
+];
+
 const FARMS = {
   laagveen: {
     id: "laagveen", name: "Laagveen", data: window.OPTIMIZED_LAYOUT_DATA,
@@ -493,10 +513,84 @@ const FARMS = {
     dimensions: [{ x: 540, y: 694, text: "144 m" }, { x: 1128, y: 430, text: "62.3 m", vertical: true }],
     receptionHelp: "Chance of usable reception in the weaker parts of this single large gestation room.",
   },
+  "koen-van-limpt": {
+    id: "koen-van-limpt", name: "Koen van Limpt", data: window.KOEN_VAN_LIMPT_LAYOUT_DATA,
+    minGateways: window.KOEN_VAN_LIMPT_LAYOUT_DATA?.minGatewayCount ?? 12,
+    maxGateways: window.KOEN_VAN_LIMPT_LAYOUT_DATA?.maxGatewayCount ?? 30,
+    pixelToMetre: 1 / 6.683, physicalMode: "region-global", coverageInterestOnly: true,
+    regions: KOEN_VAN_LIMPT_REGIONS,
+    semantics: ["Gestation", "Insemination", "Farrowing", "Gilts"],
+    coverageRects: [
+      { x: 35, y: 150, width: 1078, height: 211 },
+      { x: 35, y: 479, width: 1078, height: 206 },
+    ],
+    badges: [
+      { regionId: "gestation-967", x: 250, y: 162, width: 142, label: "GESTATION A" },
+      { regionId: "insemination-64", x: 578, y: 162, width: 86, label: "INSEMIN.", small: true },
+      { regionId: "farrowing-300", x: 820, y: 162, width: 150, label: "FARROWING" },
+      { regionId: "gestation-60", x: 166, y: 488, width: 54, label: "GEST. B", small: true },
+      { regionId: "gilts-52", x: 688, y: 488, width: 44, label: "GILTS", small: true },
+    ],
+    dynamicBase: true,
+    shells: [
+      { points: [[35,150],[572,150],[572,249],[606,249],[606,361],[35,361]], pattern: "gestation-grid" },
+      { points: [[572,150],[670,150],[670,361],[606,361],[606,249],[572,249]], pattern: "pen-grid" },
+      { x: 670, y: 150, width: 15, height: 211, corridor: true, pattern: "corridor-hatch" },
+      { x: 685, y: 150, width: 428, height: 211, pattern: "farrowing-grid" },
+      { x: 35, y: 479, width: 1078, height: 206, pattern: "pen-grid" },
+    ],
+    aisles: [
+      { x: 35, y: 248, width: 537, height: 14 },
+      { x: 606, y: 248, width: 64, height: 14 },
+      { x: 685, y: 248, width: 428, height: 14 },
+      { x: 35, y: 575, width: 1078, height: 13, corridor: true, pattern: "corridor-hatch" },
+    ],
+    detailGrids: [
+      { x: 35, y: 150, width: 537, height: 211, columns: 11, rows: 4 },
+      { x: 572, y: 150, width: 98, height: 99, columns: 4, rows: 2 },
+      { x: 606, y: 249, width: 64, height: 112, columns: 3, rows: 2 },
+      { x: 685, y: 150, width: 428, height: 211, columns: 13, rows: 4 },
+      { x: 35, y: 479, width: 128, height: 96, columns: 4, rows: 2 },
+      { x: 223, y: 479, width: 465, height: 96, columns: 16, rows: 2 },
+      { x: 732, y: 479, width: 381, height: 96, columns: 13, rows: 2 },
+      { x: 35, y: 588, width: 1078, height: 97, columns: 36, rows: 3 },
+    ],
+    constructionLines: [
+      [[35,150],[572,150]], [[572,150],[670,150]], [[670,150],[670,361]],
+      [[670,361],[606,361]], [[606,361],[35,361]], [[35,361],[35,150]],
+      [[572,150],[572,249]], [[572,249],[606,249]], [[606,249],[606,361]],
+      [[685,150],[1113,150]], [[1113,150],[1113,361]], [[1113,361],[685,361]], [[685,361],[685,150]],
+      [[35,479],[1113,479]], [[1113,479],[1113,685]], [[1113,685],[35,685]], [[35,685],[35,479]],
+      [[35,575],[1113,575]], [[35,588],[1113,588]],
+      [[163,479],[163,575]], [[223,479],[223,575]],
+      [[688,479],[688,575]], [[732,479],[732,575]],
+    ],
+    walls: [
+      [[35,150],[1113,150]], [[1113,150],[1113,361]],
+      [[1113,361],[35,361]], [[35,361],[35,150]],
+      [[35,479],[1113,479]], [[1113,479],[1113,685]],
+      [[1113,685],[35,685]], [[35,685],[35,479]],
+    ],
+    serviceDetails: [],
+    planLabels: [
+      { x: 677, y: 256, text: "PASSAGE", vertical: true, small: true },
+      { x: 574, y: 584, text: "CENTRAL GANG", centered: true, small: true },
+      { x: 574, y: 639, text: "UNTAGGED STABLES", centered: true },
+    ],
+    dimensions: [
+      { x: 530, y: 386, text: "161.3 m" },
+      { x: 20, y: 260, text: "31.6 m", vertical: true },
+      { x: 193, y: 466, text: "9 m" },
+      { x: 149, y: 531, text: "14.4 m", vertical: true },
+      { x: 710, y: 466, text: "6.5 m" },
+      { x: 674, y: 531, text: "14.4 m", vertical: true },
+    ],
+    receptionHelp: "Chance of usable reception in the weaker spots of the least-covered room.",
+  },
 };
 
 if (!FARMS.laagveen.data || !FARMS["van-duinhoven-oss"].data || !FARMS.woensdrecht.data
-    || !FARMS.willemsen.data || !FARMS.vossen.data) {
+    || !FARMS.willemsen.data || !FARMS.vossen.data || !FARMS["koen-van-limpt"].data) {
   throw new Error("Precomputed farm layouts are unavailable.");
 }
 
