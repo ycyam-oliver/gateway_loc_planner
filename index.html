@@ -179,6 +179,8 @@
             <option value="laagveen">Laagveen</option>
             <option value="van-duinhoven-oss">van Duinhoven Oss</option>
             <option value="woensdrecht">Woensdrecht</option>
+            <option value="willemsen">Willemsen</option>
+            <option value="vossen">Vossen</option>
           </select>
         </div>
 
@@ -214,7 +216,7 @@
               <summary>Compare performance by count</summary>
               <svg id="countCurve" viewBox="0 0 292 105" role="img" aria-label="Modeled performance by gateway count"></svg>
               <small id="countCurveValue"></small>
-              <small>The score averages reception and room identification across both radio ranges. Green points meet the 100-sow target.</small>
+              <small id="countCurveNote">The score averages reception and room identification across both radio ranges. Green points meet the 100-sow target.</small>
             </details>
           </div>
 
@@ -226,12 +228,12 @@
               </div>
               <p id="receptionMetricHelp">Chance of usable reception in the weaker spots of the least-covered room.</p>
             </div>
-            <div class="metric-block">
+            <div class="metric-block" id="roomTypeMetricBlock">
               <div class="metric-heading">
                 <span>Room-type identification</span>
                 <span class="metric-value"><strong id="roomTypeValue">—</strong><small>(<span id="roomTypeComparison">&lt;</span> best <span id="roomTypeBest">—</span>)</small></span>
               </div>
-              <p>Modeled accuracy from the tag’s signal history, including difficult corners where another room type has the stronger signal.</p>
+              <p id="roomTypeMetricHelp">Modeled accuracy from the tag’s signal history, including difficult corners where another room type has the stronger signal.</p>
             </div>
             <div class="metric-block" id="capacityMetricBlock" hidden>
               <div class="metric-heading">
@@ -269,7 +271,9 @@
 
   <script src="optimized_layouts.js?v=20261206-regular-compromise-v1"></script>
   <script src="van_duinhoven_oss_layouts.js?v=20261206-regular-compromise-v1"></script>
-  <script src="woensdrecht_layouts.js?v=20261210-woensdrecht-consistency-v1"></script>
-  <script src="app.js?v=20261206-regular-compromise-v1"></script>
+  <script src="woensdrecht_layouts.js?v=20261211-woensdrecht-leakage-v1"></script>
+  <script src="willemsen_layouts.js?v=20261211-additional-farms-current-model-v2"></script>
+  <script src="vossen_layouts.js?v=20261211-additional-farms-current-model-v2"></script>
+  <script src="app.js?v=20261211-additional-farms-current-model-v2"></script>
 </body>
 </html>

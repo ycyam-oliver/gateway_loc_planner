@@ -84,6 +84,28 @@ const WOENSDRECHT_WALLS = [
   [[196, 580], [196, 820]], [[203, 580], [203, 820]],
 ];
 
+const WILLEMSEN_REGIONS = [
+  { id: "gilts-a", name: "Gilts A", semantic: "Gilts", sowCount: 190, x0: 121, x1: 202, y0: 38, y1: 331, widthM: 10.5, heightM: 48, globalX0M: 10.5, globalY0M: 0, clutter: 2 },
+  { id: "gilts-b", name: "Gilts B", semantic: "Gilts", sowCount: 190, x0: 237, x1: 318, y0: 38, y1: 331, widthM: 10.5, heightM: 48, globalX0M: 25.5, globalY0M: 0, clutter: 2 },
+  { id: "gestation-a", name: "Gestation A", semantic: "Gestation", sowCount: 380, x0: 729, x1: 807, y0: 38, y1: 331, widthM: 10.5, heightM: 48, globalX0M: 96, globalY0M: 0, clutter: 1 },
+  { id: "gestation-b", name: "Gestation B", semantic: "Gestation", sowCount: 380, x0: 829, x1: 906, y0: 38, y1: 331, widthM: 10.5, heightM: 48, globalX0M: 110, globalY0M: 0, clutter: 1 },
+  { id: "gestation-c", name: "Gestation C", semantic: "Gestation", sowCount: 380, x0: 927, x1: 1005, y0: 38, y1: 331, widthM: 10.5, heightM: 48, globalX0M: 124, globalY0M: 0, clutter: 1 },
+  { id: "gestation-d", name: "Gestation D", semantic: "Gestation", sowCount: 200, x0: 267, x1: 343, y0: 410, y1: 816, widthM: 10.5, heightM: 65, globalX0M: 30, globalY0M: 60, clutter: 1 },
+  { id: "gestation-e", name: "Gestation E", semantic: "Gestation", sowCount: 200, x0: 382, x1: 458, y0: 410, y1: 816, widthM: 10.5, heightM: 65, globalX0M: 46, globalY0M: 60, clutter: 1 },
+  { id: "insemination", name: "Insemination", semantic: "Insemination", sowCount: 200, x0: 482, x1: 558, y0: 410, y1: 816, widthM: 10.5, heightM: 65, globalX0M: 60, globalY0M: 60, clutter: 2 },
+  { id: "farrowing-a", name: "Farrowing A", semantic: "Farrowing", sowCount: 146, x0: 630, x1: 707, y0: 410, y1: 710, widthM: 10.5, heightM: 48, globalX0M: 81, globalY0M: 60, clutter: 4 },
+  { id: "farrowing-b", name: "Farrowing B", semantic: "Farrowing", sowCount: 146, x0: 729, x1: 807, y0: 410, y1: 710, widthM: 10.5, heightM: 48, globalX0M: 95, globalY0M: 60, clutter: 4 },
+  { id: "farrowing-c", name: "Farrowing C", semantic: "Farrowing", sowCount: 54, x0: 829, x1: 864, y0: 410, y1: 710, widthM: 4.8, heightM: 48, globalX0M: 109, globalY0M: 60, clutter: 4 },
+  { id: "gestation-f", name: "Gestation F", semantic: "Gestation", sowCount: 160, x0: 864, x1: 906, y0: 410, y1: 710, widthM: 5.7, heightM: 48, globalX0M: 113.8, globalY0M: 60, clutter: 1 },
+  { id: "gestation-g", name: "Gestation G", semantic: "Gestation", sowCount: 190, x0: 927, x1: 1005, y0: 410, y1: 710, widthM: 10.5, heightM: 48, globalX0M: 123, globalY0M: 60, clutter: 1 },
+];
+
+const VOSSEN_REGIONS = [
+  { id: "gestation", name: "Gestation", semantic: "Gestation", sowCount: 2300,
+    x0: 35, x1: 1113, y0: 185, y1: 665, widthM: 144, heightM: 62.3,
+    globalX0M: 0, globalY0M: 0, clutter: 1 },
+];
+
 const FARMS = {
   laagveen: {
     id: "laagveen", name: "Laagveen", data: window.OPTIMIZED_LAYOUT_DATA,
@@ -336,9 +358,145 @@ const FARMS = {
     ],
     receptionHelp: "Chance of usable reception in the weaker spots of the least-covered room.",
   },
+  willemsen: {
+    id: "willemsen", name: "Willemsen", data: window.WILLEMSEN_LAYOUT_DATA,
+    minGateways: window.WILLEMSEN_LAYOUT_DATA?.minGatewayCount ?? 26,
+    maxGateways: window.WILLEMSEN_LAYOUT_DATA?.maxGatewayCount ?? 44,
+    pixelToMetre: 0.13, physicalMode: "region-global", coverageInterestOnly: true,
+    regions: WILLEMSEN_REGIONS, walls: [], semantics: ["Gestation", "Insemination", "Farrowing", "Gilts"],
+    coverageRects: [{ x: 45, y: 38, width: 1065, height: 293 }, { x: 45, y: 410, width: 1060, height: 406 }],
+    badges: [
+      { regionId: "gilts-a", x: 126, y: 48, width: 70, label: "GILTS A", small: true },
+      { regionId: "gilts-b", x: 242, y: 48, width: 70, label: "GILTS B", small: true },
+      { regionId: "gestation-a", x: 733, y: 48, width: 70, label: "GEST. A", small: true },
+      { regionId: "gestation-b", x: 833, y: 48, width: 70, label: "GEST. B", small: true },
+      { regionId: "gestation-c", x: 931, y: 48, width: 70, label: "GEST. C", small: true },
+      { regionId: "gestation-d", x: 270, y: 420, width: 70, label: "GEST. D", small: true },
+      { regionId: "gestation-e", x: 385, y: 420, width: 70, label: "GEST. E", small: true },
+      { regionId: "insemination", x: 485, y: 420, width: 70, height: 43, labelLines: ["INSEMIN.", "ROOM"], small: true },
+      { regionId: "farrowing-a", x: 633, y: 420, width: 70, height: 43, labelLines: ["FARROW.", "A"], small: true },
+      { regionId: "farrowing-b", x: 733, y: 420, width: 70, height: 43, labelLines: ["FARROW.", "B"], small: true },
+      { regionId: "farrowing-c", x: 864, y: 510, width: 70, label: "FARROW. C", rotate: 90, small: true },
+      { regionId: "gestation-f", x: 902, y: 510, width: 70, label: "GEST. F", rotate: 90, small: true },
+      { regionId: "gestation-g", x: 931, y: 420, width: 70, label: "GEST. G", small: true },
+    ],
+    dynamicBase: true,
+    shells: [
+      { x: 121, y: 38, width: 81, height: 293, pattern: "pen-grid" },
+      { x: 237, y: 38, width: 81, height: 293, pattern: "pen-grid" },
+      { x: 345, y: 38, width: 79, height: 293, service: true },
+      { points: [[482,38],[582,38],[582,230],[558,230],[558,331],[482,331]], service: true },
+      { x: 630, y: 38, width: 77, height: 293, service: true },
+      { x: 729, y: 38, width: 78, height: 293, pattern: "pen-grid" },
+      { x: 829, y: 38, width: 77, height: 293, pattern: "pen-grid" },
+      { x: 927, y: 38, width: 78, height: 293, pattern: "pen-grid" },
+      { x: 1030, y: 38, width: 39, height: 262, service: true },
+      { x: 45, y: 331, width: 985, height: 79, corridor: true, pattern: "corridor-hatch" },
+      { x: 1030, y: 300, width: 80, height: 110, service: true },
+      { x: 45, y: 410, width: 79, height: 406, service: true },
+      { x: 160, y: 410, width: 73, height: 406, service: true },
+      { x: 267, y: 410, width: 76, height: 406, pattern: "pen-grid" },
+      { x: 382, y: 410, width: 76, height: 406, pattern: "pen-grid" },
+      { x: 482, y: 410, width: 76, height: 406, pattern: "pen-grid" },
+      { x: 630, y: 410, width: 77, height: 300, pattern: "farrowing-grid" },
+      { x: 729, y: 410, width: 78, height: 300, pattern: "farrowing-grid" },
+      { x: 829, y: 410, width: 77, height: 300, pattern: "pen-grid" },
+      { x: 927, y: 410, width: 183, height: 300, service: true },
+    ],
+    aisles: [
+      { x: 121, y: 178, width: 81, height: 16 }, { x: 237, y: 178, width: 81, height: 16 },
+      { x: 729, y: 178, width: 78, height: 16 }, { x: 829, y: 178, width: 77, height: 16 },
+      { x: 927, y: 178, width: 78, height: 16 },
+      { x: 267, y: 600, width: 76, height: 15 }, { x: 382, y: 600, width: 76, height: 15 },
+      { x: 482, y: 600, width: 76, height: 15 },
+      { x: 630, y: 545, width: 77, height: 15 }, { x: 729, y: 545, width: 78, height: 15 },
+      { x: 829, y: 545, width: 77, height: 15 }, { x: 927, y: 545, width: 78, height: 15 },
+    ],
+    detailGrids: [
+      { x: 121, y: 38, width: 81, height: 293, columns: 2, rows: 4 },
+      { x: 237, y: 38, width: 81, height: 293, columns: 2, rows: 4 },
+      { x: 729, y: 38, width: 78, height: 293, columns: 2, rows: 4 },
+      { x: 829, y: 38, width: 77, height: 293, columns: 2, rows: 4 },
+      { x: 927, y: 38, width: 78, height: 293, columns: 2, rows: 4 },
+      { x: 267, y: 410, width: 76, height: 406, columns: 2, rows: 5 },
+      { x: 382, y: 410, width: 76, height: 406, columns: 2, rows: 5 },
+      { x: 482, y: 410, width: 76, height: 406, columns: 2, rows: 5 },
+      { x: 630, y: 410, width: 77, height: 300, columns: 2, rows: 4 },
+      { x: 729, y: 410, width: 78, height: 300, columns: 2, rows: 4 },
+      { x: 829, y: 410, width: 77, height: 300, columns: 2, rows: 4 },
+      { x: 927, y: 410, width: 78, height: 300, columns: 2, rows: 4 },
+    ],
+    constructionLines: [
+      [[121,38],[202,38]], [[202,38],[202,331]], [[202,331],[121,331]], [[121,331],[121,38]],
+      [[237,38],[318,38]], [[318,38],[318,331]], [[318,331],[237,331]], [[237,331],[237,38]],
+      [[345,38],[424,38]], [[424,38],[424,331]], [[424,331],[345,331]], [[345,331],[345,38]],
+      [[482,38],[582,38]], [[582,38],[582,230]], [[582,230],[558,230]], [[558,230],[558,331]], [[558,331],[482,331]], [[482,331],[482,38]], [[482,230],[582,230]],
+      [[630,38],[707,38]], [[707,38],[707,331]], [[707,331],[630,331]], [[630,331],[630,38]],
+      [[630,230],[707,230]], [[630,306],[707,306]], [[669,306],[669,331]],
+      [[729,38],[807,38]], [[807,38],[807,331]], [[807,331],[729,331]], [[729,331],[729,38]],
+      [[829,38],[906,38]], [[906,38],[906,331]], [[906,331],[829,331]], [[829,331],[829,38]],
+      [[927,38],[1005,38]], [[1005,38],[1005,331]], [[1005,331],[927,331]], [[927,331],[927,38]],
+      [[1030,38],[1069,38]], [[1069,38],[1069,300]], [[1069,300],[1030,300]], [[1030,300],[1030,38]], [[1030,170],[1069,170]],
+      [[45,331],[1030,331]], [[1030,331],[1030,410]], [[1030,410],[45,410]], [[45,410],[45,331]],
+      [[1030,300],[1110,300]], [[1110,300],[1110,410]], [[1110,410],[1030,410]], [[1030,410],[1030,300]],
+      [[45,410],[45,816]], [[45,816],[124,816]], [[124,816],[124,410]],
+      [[160,410],[160,816]], [[160,816],[233,816]], [[233,816],[233,410]],
+      [[267,410],[267,816]], [[267,816],[343,816]], [[343,816],[343,410]],
+      [[382,410],[382,816]], [[382,816],[458,816]], [[458,816],[458,410]],
+      [[482,410],[482,816]], [[482,816],[558,816]], [[558,816],[558,410]],
+      [[630,410],[630,710]], [[630,710],[707,710]], [[707,710],[707,410]],
+      [[729,410],[729,710]], [[729,710],[807,710]], [[807,710],[807,410]],
+      [[829,410],[829,710]], [[829,710],[906,710]], [[906,710],[906,410]], [[864,410],[864,710]],
+      [[927,410],[927,710]], [[927,710],[1110,710]], [[1110,710],[1110,410]], [[1005,410],[1005,710]],
+    ],
+    serviceDetails: [],
+    planLabels: [
+      { x: 384, y: 185, text: "EMPTY", centered: true },
+      { x: 532, y: 135, lines: ["WORKSHOP", "DIRTY AREA"], small: true },
+      { x: 520, y: 278, text: "WORKSHOP", centered: true, small: true },
+      { x: 668, y: 142, lines: ["STORAGE", "DIRTY AREA"], small: true },
+      { x: 668, y: 272, text: "(1)", centered: true, small: true },
+      { x: 649, y: 323, text: "(2)", centered: true, small: true },
+      { x: 688, y: 323, text: "(3)", centered: true, small: true },
+      { x: 1060, y: 140, lines: ["SHOWER", "OFFICE"], small: true },
+      { x: 575, y: 377, text: "CONNECTOR / VERBINDER", centered: true },
+      { x: 1070, y: 376, text: "FEED HALL", centered: true, small: true },
+      { x: 84, y: 585, text: "EMPTY", centered: true },
+      { x: 196, y: 585, text: "EMPTY", centered: true },
+      { x: 1058, y: 565, text: "UNTAGGED / SERVICE", vertical: true, small: true },
+    ],
+    dimensions: [
+      { x: 715, y: 185, text: "48 m", vertical: true },
+      { x: 248, y: 620, text: "65 m", vertical: true },
+      { x: 915, y: 555, text: "48 m", vertical: true },
+    ],
+    receptionHelp: "Chance of usable reception in the weaker spots of the least-covered room.",
+  },
+  vossen: {
+    id: "vossen", name: "Vossen", data: window.VOSSEN_LAYOUT_DATA,
+    minGateways: window.VOSSEN_LAYOUT_DATA?.minGatewayCount ?? 16,
+    maxGateways: window.VOSSEN_LAYOUT_DATA?.maxGatewayCount ?? 36,
+    pixelToMetre: 0.13, physicalMode: "region-global", coverageInterestOnly: true,
+    regions: VOSSEN_REGIONS, walls: [], semantics: ["Gestation"],
+    coverageRects: [{ x: 35, y: 185, width: 1078, height: 480 }],
+    badges: [{ regionId: "gestation", x: 500, y: 198, width: 148, label: "GESTATION" }],
+    dynamicBase: true,
+    shells: [{ x: 35, y: 185, width: 1078, height: 480, pattern: "gestation-grid" }],
+    aisles: [{ x: 35, y: 416, width: 1078, height: 18 }],
+    detailGrids: [{ x: 35, y: 185, width: 1078, height: 480, columns: 20, rows: 6 }],
+    constructionLines: [
+      [[35,185],[1113,185]], [[1113,185],[1113,665]], [[1113,665],[35,665]], [[35,665],[35,185]],
+      [[35,416],[1113,416]], [[35,434],[1113,434]],
+    ],
+    serviceDetails: [],
+    planLabels: [{ x: 574, y: 429, text: "CENTRAL GANG", centered: true, small: true }],
+    dimensions: [{ x: 540, y: 694, text: "144 m" }, { x: 1128, y: 430, text: "62.3 m", vertical: true }],
+    receptionHelp: "Chance of usable reception in the weaker parts of this single large gestation room.",
+  },
 };
 
-if (!FARMS.laagveen.data || !FARMS["van-duinhoven-oss"].data || !FARMS.woensdrecht.data) {
+if (!FARMS.laagveen.data || !FARMS["van-duinhoven-oss"].data || !FARMS.woensdrecht.data
+    || !FARMS.willemsen.data || !FARMS.vossen.data) {
   throw new Error("Precomputed farm layouts are unavailable.");
 }
 
@@ -362,6 +520,8 @@ const elements = {
   oneAnchorValue: document.getElementById("oneAnchorValue"),
   roomTypeValue: document.getElementById("roomTypeValue"), oneAnchorBest: document.getElementById("oneAnchorBest"),
   roomTypeBest: document.getElementById("roomTypeBest"),
+  roomTypeMetricBlock: document.getElementById("roomTypeMetricBlock"), roomTypeMetricHelp: document.getElementById("roomTypeMetricHelp"),
+  countCurveNote: document.getElementById("countCurveNote"),
   oneAnchorComparison: document.getElementById("oneAnchorComparison"),
   roomTypeComparison: document.getElementById("roomTypeComparison"),
   capacityMetricBlock: document.getElementById("capacityMetricBlock"), capacityLoadValue: document.getElementById("capacityLoadValue"),
@@ -387,7 +547,7 @@ function clampGatewayCount(value) {
 }
 
 function currentLayout() { return farmData().layouts[String(clampGatewayCount(elements.gatewayCount.value))]; }
-function activeGateways() { return currentLayout().gateways; }
+function activeGateways() { return farm().geometryPending ? [] : currentLayout().gateways; }
 function regionById(id) { return farm().regions.find((region) => region.id === id); }
 function pointInPolygon(x, y, points) {
   let inside = false;
@@ -590,7 +750,7 @@ function dominantRoomSignal(x, y, gateways, wallLossDb) {
   const strongest = Object.fromEntries(farm().semantics.map((semantic) => [semantic, -120]));
   for (const gateway of gateways) strongest[gateway.semantic] = Math.max(strongest[gateway.semantic], signalDbm(x, y, gateway, wallLossDb));
   const ranked = Object.entries(strongest).sort((left, right) => right[1] - left[1]);
-  return { room: ranked[0][0], rssi: ranked[0][1], margin: ranked[0][1] - ranked[1][1] };
+  return { room: ranked[0][0], rssi: ranked[0][1], margin: ranked[1] ? ranked[0][1] - ranked[1][1] : 12 };
 }
 
 function dominantRoomColour(room, rssi, margin) {
@@ -825,10 +985,22 @@ function updateRecommendation(count) {
   const best = recommendedCount();
   const card = elements.recommendationCard;
   card.classList.remove("optimal", "under", "over");
+  if (farm().geometryPending) {
+    card.classList.add("under");
+    elements.currentGatewayTitle.textContent = "Floor plan review";
+    elements.recommendationTitle.textContent = "Calculation paused";
+    elements.recommendationText.textContent = "Gateway locations will be recalculated after the corrected room geometry is approved.";
+    document.getElementById("countCurve").replaceChildren();
+    document.getElementById("countCurveValue").textContent = "";
+    return;
+  }
   card.classList.add(count === best ? "optimal" : count < best ? "under" : "over");
   elements.currentGatewayTitle.textContent = `${count} gateways`;
   elements.recommendationTitle.textContent = `${best} gateways`;
   const data = farmData();
+  elements.countCurveNote.textContent = data.roomIdentificationApplicable === false
+    ? "This single-room score compares reception across both radio ranges. Green points meet the 100-sow target."
+    : "The score averages reception and room identification across both radio ranges. Green points meet the 100-sow target.";
   const selected = currentLayout();
   const records = Object.values(data.layouts);
   const threshold = data.minimumGainPerGateway;
@@ -901,7 +1073,17 @@ function updateDecision() {
   }
   const score = currentLayout().metrics, best = bestMetrics();
   setMetric(elements.oneAnchorValue, elements.oneAnchorBest, elements.oneAnchorComparison, score.one, best.one);
-  setMetric(elements.roomTypeValue, elements.roomTypeBest, elements.roomTypeComparison, score.roomOverall, best.room, 1);
+  const roomTypeApplicable = farmData().roomIdentificationApplicable !== false;
+  elements.roomTypeMetricBlock.classList.toggle("not-applicable", !roomTypeApplicable);
+  if (roomTypeApplicable) {
+    setMetric(elements.roomTypeValue, elements.roomTypeBest, elements.roomTypeComparison, score.roomOverall, best.room, 1);
+    elements.roomTypeMetricHelp.textContent = "Modeled accuracy from the tag’s signal history, including difficult corners where another room type has the stronger signal.";
+  } else {
+    elements.roomTypeValue.textContent = "N/A";
+    elements.roomTypeBest.textContent = "N/A";
+    elements.roomTypeComparison.textContent = "";
+    elements.roomTypeMetricHelp.textContent = "Not applicable: this plan contains only one tagged room type.";
+  }
   const capacity = farmData().capacityModel;
   elements.capacityMetricBlock.hidden = !capacity;
   if (capacity) {
@@ -921,9 +1103,12 @@ function updateDecision() {
 function updateOverlayControls() {
   const loss = Number(elements.wallLoss.value); elements.wallLossValue.textContent = `${loss} dB`;
   const gatewayHeight = Number(farmData().mountingModel?.gatewayHeightM ?? 2.25);
-  const wallText = loss === 0 ? "Main-wall attenuation disabled" : `Main walls: assume ${loss} dB loss per crossing`;
+  const hasWalls = farm().walls.length > 0;
+  const wallText = !hasWalls ? "No main walls modeled" : loss === 0 ? "Main-wall attenuation disabled" : `Main walls: assume ${loss} dB loss per crossing`;
   elements.wallSummary.textContent = `Gateway height: assume ${gatewayHeight.toFixed(2).replace(/0$/, "")} m · ${wallText}`;
   elements.walls.style.opacity = elements.showWalls.checked ? "1" : "0"; elements.roomBoundaries.style.opacity = elements.showRooms.checked ? "1" : "0";
+  elements.showWalls.disabled = !hasWalls;
+  elements.wallLoss.disabled = !hasWalls;
 }
 
 function updateAll() {
@@ -940,6 +1125,7 @@ function activateFarm() {
   elements.gatewayCount.disabled = pending; elements.decrease.disabled = pending; elements.increase.disabled = pending;
   elements.showAllDistances.disabled = pending; elements.showCoverage.disabled = pending;
   elements.showAllDistances.checked = false; elements.showCoverage.checked = !pending;
+  elements.showWalls.checked = farm().walls.length > 0;
   elements.receptionMetricHelp.textContent = farm().receptionHelp; renderFarmPlan(); updateAll();
 }
 
@@ -959,7 +1145,7 @@ elements.reset.addEventListener("click", () => {
   const pending = Boolean(farm().geometryPending);
   elements.gatewayCount.value = String(recommendedCount()); elements.wallLoss.value = String(DEFAULT_WALL_LOSS);
   elements.showAllDistances.checked = false; elements.showCoverage.checked = !pending;
-  elements.showWalls.checked = true; elements.showRooms.checked = true;
+  elements.showWalls.checked = farm().walls.length > 0; elements.showRooms.checked = true;
   hoveredGatewayId = null; scheduleUpdate();
 });
 
