@@ -21,9 +21,9 @@ The planner compares 60 layouts with all gateways operating. Reception and room 
 |---|---:|---:|---:|---:|---:|---:|
 | Laagveen | 19 | **19** | 98.99% | 98.48% | 93.05% | 100.0 sows |
 | van Duinhoven Oss | 16 | **16** | 99.97% | 99.96% | 96.27% | 99.1 sows |
-| Woensdrecht | 23 | **22** | 99.97% | 94.68% | 98.60% | 99.0 sows |
+| Woensdrecht | 23 | **22** | 99.97% | 94.05% | 98.58% | 99.0 sows |
 
-The 2 December Woensdrecht review kept H10 farther inside Farrowing B. On the 22-gateway plan, a neighboring room type dominates 32 of 3,008 tagged heatmap cells under the default wall-loss assumption.
+The 2 December Woensdrecht review kept H10 farther inside Farrowing B. In that review's 22-gateway plan, a neighboring room type dominates 32 of 3,008 tagged heatmap cells under the default wall-loss assumption.
 
 On 3 December, all 60 count-specific layouts were audited for placements within 1.0 m of a wall or room boundary and for large rearrangements between adjacent counts. Display IDs were ignored and physical positions were matched within each room. Two counterfactual optimization passes changed 27 layouts while preserving the established reception, difficult-corner, sow-capacity and room-distance safeguards. Near-wall review flags fell from 14 to 3 and large adjacent-count matches from 19 to 6. The recommended counts remained 19, 15 and 22. The three retained near-wall flags occur only in the lower-count van Duinhoven layouts; every recommended layout is free of the 1.0 m review flag.
 
@@ -41,7 +41,18 @@ A final van Duinhoven installation review exhaustively screened every legal one-
 
 A subsequent exact allocation-plateau review resolves that final installation ambiguity. If a room has the same number of gateways across adjacent total-count options, it now keeps the exact same physical pattern throughout that contiguous interval. In van Duinhoven, the centered Insemination anchor is therefore identical at counts 9–15; the balanced Farrowing A pair is identical at counts 11–16; and the Farrowing B pair is identical at counts 10–13. All remaining unchanged-allocation transitions in this farm now match exactly. Counts 9–12 were fully rescored after the change: the worst radio-batch reduction is 0.958 points at count 10, while the tested difficult-corner scores do not decrease. This is an explicit technician-facing consistency choice for lower-budget plans; the recommended count remains **16**.
 
-Laagveen and Woensdrecht then received the same review in both directions. Every distinct pattern already used in each unstable constant-allocation plateau was tested at every total gateway count in that plateau. This covered 5 plateaus and 10 patterns in Laagveen, plus 10 plateaus and 30 patterns in Woensdrecht. No single pattern passes the full capacity, reception-history, difficult-corner and room-distance safeguards at every count. The existing 6 Laagveen and 24 Woensdrecht transitions are therefore retained as evidence-backed changes caused by the altered cross-room signal field, not unexplained optimizer drift. The planner coordinates and recommendations remain **19** and **22** respectively; the release audit now rejects any retained transition without matching two-way evidence.
+Laagveen and Woensdrecht then received the same review in both directions. Every distinct pattern already used in each unstable constant-allocation plateau was tested at every total gateway count in that plateau. This covered 5 plateaus and 10 patterns in Laagveen, plus 10 plateaus and 30 patterns in Woensdrecht. No single pattern passes the full capacity, reception-history, difficult-corner and room-distance safeguards at every count. The existing 6 Laagveen and 24 Woensdrecht transitions were therefore retained as evidence-backed changes caused by the altered cross-room signal field, not unexplained optimizer drift, and the release audit rejects any retained Laagveen transition without matching two-way evidence. The Woensdrecht transitions were later removed by the room-pattern consistency release below.
+
+### Woensdrecht room-pattern consistency release (10 December 2026)
+
+Woensdrecht's lower-floor rooms previously changed more than necessary between neighbouring gateway counts. For example, going from 21 to 20 gateways moved Insemination A for almost no reason, and Farrowing B and Gestation A then changed drastically as well. The Woensdrecht layouts were rebuilt under a stricter rule:
+
+- **One pattern per room and gateway count.** Each room uses exactly one physical pattern for each number of gateways it holds, at every total count. A room's gateways move only when that room's own gateway count changes.
+- **One room changes per step.** Going up one gateway, from 15 to 36, adds the gateway to exactly one room and no other room moves. Before this release, 24 room moves happened without a change in that room's gateway count, and 15 steps changed more than one room. Both are now zero.
+- **Regular, spread-out patterns.** Patterns were chosen jointly over all counts. They favour evenly spaced, symmetric shapes such as straight centred columns, mirror-symmetric pairs and two-column grids. Every gateway is at least 2.25 m from room edges and main walls; before, the closest was 1.2 m. Each layout was then checked with the full reception-history classifier, fresh and blind batches, both radio ranges, difficult corners and sow loads.
+- **Cost.** The recommended count stays at **22** under the same budget rule. At 22 the radio score is 96.88 against 97.13 before (−0.25), and the difficult-corner score is 66% against 71%. Counts 20–36 lose at most 0.9 points, most of them 0.0–0.4. The low counts 15–19, which miss the 100-sow load target anyway, lose 0.9–1.5 points.
+
+Laagveen and van Duinhoven Oss are unchanged by this release.
 
 Each candidate stays at least 0.6 m from walls and room boundaries and at least 4 m from other gateways in its room. The assumed mounting height is 2.25 m. Sows are distributed uniformly in the tagged area and assigned to their strongest same-room gateway. The equipment ceiling is 150 sows per gateway. Centered and staggered rows, arrangements adapted to each room’s occupied shape, and freely adjusted positions competed in the search.
 
